@@ -100,7 +100,7 @@ export default function App() {
 
         <div className="flex min-h-screen min-w-0 flex-1 flex-col overflow-x-hidden">
           <Topbar onMenuClick={() => setDrawerOpen(true)} />
-          <main className="flex-1 pb-20 lg:pb-10">
+          <main className="flex-1 pb-28 lg:pb-10">
             <div key={location.pathname} className="fade-in">
               <Routes location={location}>
                 <Route path="/" element={<Beranda />} />

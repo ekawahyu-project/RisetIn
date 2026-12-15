@@ -12,9 +12,14 @@ export default function EditProfil() {
   const [saving, setSaving] = useState(false);
 
   const handleSave = async () => {
+    const cleanTelp = telp.trim();
+    if (cleanTelp && !/^\d{8,15}$/.test(cleanTelp)) {
+      showToast("Nomor telepon hanya boleh angka (8-15 digit)");
+      return;
+    }
     setSaving(true);
     try {
-      await updateProfile({ nama, telp, bio });
+      await updateProfile({ nama, telp: cleanTelp, bio });
     } catch (err) {
       showToast(err.message || "Gagal menyimpan profil");
     } finally {
@@ -46,7 +51,15 @@ export default function EditProfil() {
             </Field>
           </div>
           <Field label="Nomor telepon">
-            <input value={telp} onChange={(e) => setTelp(e.target.value)} placeholder="+62 8xxxxxxxx" className="input sm:max-w-xs" />
+            <input
+              type="tel"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              value={telp}
+              onChange={(e) => setTelp(e.target.value.replace(/\D/g, ""))}
+              placeholder="08xxxxxxxxxx"
+              className="input sm:max-w-xs"
+            />
           </Field>
           <Field label="Bio">
             <textarea value={bio} onChange={(e) => setBio(e.target.value)} rows={4} className="input resize-none" />

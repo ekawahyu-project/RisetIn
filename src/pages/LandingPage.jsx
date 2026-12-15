@@ -138,12 +138,12 @@ function LoginModal({ mode: initialMode, onClose, onLogin, onRegister, onDemoLog
 
   return (
     <div className="modal-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal-box relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white dark:bg-[#0a1928] ring-1 ring-black/8 dark:ring-white/10 shadow-2xl">
+      <div className="modal-box relative max-h-[92vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-3xl bg-white dark:bg-[#0a1928] ring-1 ring-black/8 dark:ring-white/10 shadow-2xl">
         {/* Decorative glow */}
         <div className="pointer-events-none absolute -top-20 -right-20 h-48 w-48 rounded-full bg-cyan-500/10 dark:bg-cyan-500/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-10 -left-10 h-36 w-36 rounded-full bg-brand-600/10 dark:bg-brand-600/20 blur-3xl" />
 
-        <div className="relative p-8">
+        <div className="relative p-5 sm:p-8">
           {/* Close */}
           <button
             onClick={onClose}

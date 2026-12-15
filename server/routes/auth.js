@@ -71,6 +71,9 @@ router.patch("/profile", requireAuth, async (req, res, next) => {
     if (nama.length < 2) {
       return res.status(400).json({ error: "Nama lengkap minimal 2 karakter." });
     }
+    if (telp && !/^\d{8,15}$/.test(telp)) {
+      return res.status(400).json({ error: "Nomor telepon hanya boleh berisi angka (8-15 digit)." });
+    }
 
     const inisial = computeInitials(nama);
     const { rows } = await query(

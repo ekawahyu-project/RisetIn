@@ -34,13 +34,13 @@ function KolaborasiMahasiswa() {
       </div>
 
       {tab === "masuk" && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {masuk.length === 0 && <EmptyState text="Belum ada permintaan kolaborasi masuk." />}
           {masuk.map((m) => {
             const r = riset.find((x) => x.id === m.risetId);
             if (!r) return null;
             return (
-              <div key={m.id} className="fade-up rounded-2xl bg-white dark:bg-[#101f2e] p-4 shadow-card dark:shadow-none dark:ring-1 dark:ring-white/5">
+              <div key={m.id} className="fade-up min-w-0 overflow-hidden rounded-2xl bg-white dark:bg-[#101f2e] p-4 shadow-card dark:shadow-none dark:ring-1 dark:ring-white/5">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-600 text-[11px] font-bold text-white">
                     {m.perusahaan.split(" ").slice(-1)[0][0]}
@@ -78,13 +78,13 @@ function KolaborasiMahasiswa() {
       )}
 
       {tab === "berjalan" && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {berjalan.length === 0 && <EmptyState text="Belum ada proyek kolaborasi berjalan." />}
           {berjalan.map((p) => {
             const r = riset.find((x) => x.id === p.risetId);
             if (!r) return null;
             return (
-              <div key={p.id} className="fade-up rounded-2xl bg-white dark:bg-[#101f2e] p-4 shadow-card dark:shadow-none dark:ring-1 dark:ring-white/5">
+              <div key={p.id} className="fade-up min-w-0 overflow-hidden rounded-2xl bg-white dark:bg-[#101f2e] p-4 shadow-card dark:shadow-none dark:ring-1 dark:ring-white/5">
                 <div className="flex items-center gap-3">
                   <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl">
                     <RisetThumb img={r.img} imgUrl={r.imgUrl} kategori={r.kategori} className="h-full w-full" />
@@ -144,12 +144,12 @@ function KolaborasiIndustri() {
       </div>
 
       {tab === "pengajuan" && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {indPengajuan.map((p) => {
             const r = riset.find((x) => x.id === p.risetId);
             if (!r) return null;
             return (
-              <div key={p.id} className="fade-up rounded-2xl bg-white dark:bg-[#101f2e] p-4 shadow-card dark:shadow-none dark:ring-1 dark:ring-white/5">
+              <div key={p.id} className="fade-up min-w-0 overflow-hidden rounded-2xl bg-white dark:bg-[#101f2e] p-4 shadow-card dark:shadow-none dark:ring-1 dark:ring-white/5">
                 <div className="flex items-center gap-3">
                   <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl">
                     <RisetThumb img={r.img} imgUrl={r.imgUrl} kategori={r.kategori} className="h-full w-full" />
@@ -176,12 +176,12 @@ function KolaborasiIndustri() {
       )}
 
       {tab === "berjalan" && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {indBerjalan.map((p) => {
             const r = riset.find((x) => x.id === p.risetId);
             if (!r) return null;
             return (
-              <div key={p.id} className="fade-up rounded-2xl bg-white dark:bg-[#101f2e] p-4 shadow-card dark:shadow-none dark:ring-1 dark:ring-white/5">
+              <div key={p.id} className="fade-up min-w-0 overflow-hidden rounded-2xl bg-white dark:bg-[#101f2e] p-4 shadow-card dark:shadow-none dark:ring-1 dark:ring-white/5">
                 <div className="flex items-center gap-3">
                   <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl">
                     <RisetThumb img={r.img} imgUrl={r.imgUrl} kategori={r.kategori} className="h-full w-full" />
