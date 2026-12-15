@@ -54,7 +54,7 @@ function KolaborasiMahasiswa() {
                   <div className="h-9 w-9 shrink-0 overflow-hidden rounded-lg">
                     <RisetThumb img={r.img} imgUrl={r.imgUrl} kategori={r.kategori} className="h-full w-full" />
                   </div>
-                  <p className="truncate text-[12px] font-medium text-ink dark:text-white">{r.judul}</p>
+                  <p className="min-w-0 flex-1 truncate text-[12px] font-medium text-ink dark:text-white">{r.judul}</p>
                 </div>
                 <div className="mt-2 text-right text-[11px] text-brand-300">{m.waktu}</div>
                 <div className="mt-3 flex gap-2">
