@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { UploadCloud, CheckCircle2, Trash2, Image, X } from "lucide-react";
+import { UploadCloud, CheckCircle2, Trash2, Image, X, Info } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { categories } from "../data/mockData";
 import RisetThumb from "../components/RisetThumb";
@@ -9,10 +9,29 @@ import Container from "../components/Container";
 
 const steps = ["Informasi", "Dokumen", "Publikasi"];
 
+const LICENSE_INFO = {
+  "CC BY-SA": {
+    label: "CC BY-SA - Atribusi & Berbagi Serupa",
+    desc: "Orang lain bebas memakai & mengembangkan riset Anda dengan menyebut nama pembuat, dan karya turunannya wajib memakai lisensi yang sama.",
+    suitable: "Riset akademik/open-source yang ingin tetap terbuka saat dikembangkan pihak lain.",
+  },
+  "CC BY": {
+    label: "CC BY - Atribusi (Paling Terbuka)",
+    desc: "Industri atau pihak lain bebas memakai, mengubah, dan mengkomersialkan riset Anda selama tetap mencantumkan nama pembuat.",
+    suitable: "Riset yang ingin cepat diadopsi industri tanpa syarat lisensi turunan.",
+  },
+  "All Rights Reserved": {
+    label: "All Rights Reserved - Hak Cipta Penuh",
+    desc: "Semua hak dilindungi penuh. Pihak lain tidak boleh menggunakan atau menggandakan tanpa izin tertulis atau perjanjian NDA dari Anda.",
+    suitable: "Riset bernilai paten atau komersialisasi eksklusif dengan mitra industri.",
+  },
+};
+
 export default function UploadRiset() {
   const navigate = useNavigate();
   const { addRiset, user, showToast } = useApp();
   const [step, setStep] = useState(1);
+  const [showLicenseModal, setShowLicenseModal] = useState(false);
   const [form, setForm] = useState({
     judul: "",
     institusi: user.kampus || "",
@@ -243,11 +262,23 @@ export default function UploadRiset() {
               </Field>
 
               <Field label="Lisensi">
-                <select value={form.lisensi} onChange={(e) => set("lisensi", e.target.value)} className="input sm:max-w-xs">
-                  <option>CC BY-SA</option>
-                  <option>CC BY</option>
-                  <option>All Rights Reserved</option>
-                </select>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <select value={form.lisensi} onChange={(e) => set("lisensi", e.target.value)} className="input sm:max-w-xs">
+                    {Object.entries(LICENSE_INFO).map(([val, info]) => (
+                      <option key={val} value={val}>{val}</option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    onClick={() => setShowLicenseModal(true)}
+                    className="tap inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-sky-50 px-3.5 py-2.5 text-[12.5px] font-semibold text-brand-700 hover:bg-sky-100 dark:border-white/10 dark:bg-white/5 dark:text-brand-300"
+                  >
+                    <Info size={14} /> Informasi Lisensi
+                  </button>
+                </div>
+                <p className="mt-2 text-[12px] leading-relaxed text-sub">
+                  {LICENSE_INFO[form.lisensi]?.desc}
+                </p>
               </Field>
             </div>
           )}
@@ -358,6 +389,63 @@ export default function UploadRiset() {
           </div>
         </div>
       </div>
+      {showLicenseModal && (
+        <div className="modal-overlay" onClick={(e) => e.target === e.currentTarget && setShowLicenseModal(false)}>
+          <div className="modal-box relative max-h-[88vh] w-full max-w-lg overflow-y-auto overflow-x-hidden rounded-2xl bg-white dark:bg-[#101f2e] p-5 sm:p-6 shadow-2xl ring-1 ring-black/5 dark:ring-white/10">
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <h3 className="text-[16px] font-bold text-ink dark:text-white">Informasi Pilihan Lisensi</h3>
+                <p className="text-[12px] text-sub">Pilih lisensi yang sesuai dengan tujuan publikasi riset Anda.</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowLicenseModal(false)}
+                className="tap flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-50 dark:bg-white/10 text-sub hover:text-ink dark:hover:text-white"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              {Object.entries(LICENSE_INFO).map(([val, info]) => {
+                const selected = form.lisensi === val;
+                return (
+                  <div
+                    key={val}
+                    className={`rounded-xl border p-4 transition-colors ${
+                      selected
+                        ? "border-brand-500 bg-sky-50/70 dark:border-brand-400 dark:bg-brand-500/10"
+                        : "border-line dark:border-white/10 bg-white dark:bg-white/[0.02]"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <h4 className="text-[13.5px] font-bold text-ink dark:text-white">{info.label}</h4>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          set("lisensi", val);
+                          setShowLicenseModal(false);
+                        }}
+                        className={`tap shrink-0 rounded-lg px-2.5 py-1 text-[11.5px] font-bold ${
+                          selected
+                            ? "bg-brand-600 text-white"
+                            : "bg-sky-100 text-brand-700 hover:bg-sky-200 dark:bg-white/10 dark:text-brand-300"
+                        }`}
+                      >
+                        {selected ? "Dipilih" : "Pilih"}
+                      </button>
+                    </div>
+                    <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink/80 dark:text-white/75">{info.desc}</p>
+                    <p className="mt-2 text-[11.5px] font-medium text-brand-700 dark:text-brand-300">
+                      Cocok untuk: {info.suitable}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
     </Container>
   );
 }
